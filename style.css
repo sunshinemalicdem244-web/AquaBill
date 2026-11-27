@@ -1,0 +1,277 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #e3f5ff, #f5fbff);
+    color: #244256;
+    min-height: 100vh;
+    padding: 25px;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(22, 100, 150, 0.12);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e4edf3;
+}
+
+.logo {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e3f5ff;
+    border-radius: 15px;
+    font-size: 30px;
+}
+
+.header h1 {
+    color: #167db5;
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.header p {
+    color: #718999;
+    font-size: 14px;
+}
+
+.welcome {
+    margin: 25px 0;
+}
+
+.welcome h2 {
+    color: #174f73;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #718999;
+    line-height: 1.5;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #31566e;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbdce7;
+    border-radius: 10px;
+    font-size: 14px;
+    background: #ffffff;
+}
+
+input:focus {
+    outline: none;
+    border-color: #1685c0;
+    box-shadow: 0 0 0 3px rgba(22, 125, 181, 0.12);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+button {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+}
+
+.calculate-btn {
+    flex: 1;
+    background: #167db5;
+    color: white;
+}
+
+.reset-btn {
+    background: #e8f1f6;
+    color: #31566e;
+}
+
+#message {
+    color: #c0392b;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.result {
+    margin-top: 25px;
+    border-top: 1px solid #e4edf3;
+    padding-top: 25px;
+}
+
+.hidden {
+    display: none;
+}
+
+.consumption-card {
+    background: #eaf7ff;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    color: #145b8c;
+}
+
+.consumption-card p {
+    margin-bottom: 8px;
+}
+
+.consumption-card h2 {
+    font-size: 30px;
+}
+
+.total-card {
+    background: linear-gradient(135deg, #167db5, #145b8c);
+    color: white;
+    padding: 22px;
+    border-radius: 15px;
+    margin-bottom: 18px;
+}
+
+.total-card p {
+    margin-bottom: 8px;
+}
+
+.total-card h2 {
+    font-size: 32px;
+}
+
+.breakdown {
+    border: 1px solid #e4edf3;
+    border-radius: 15px;
+    padding: 18px;
+    margin-bottom: 18px;
+}
+
+.breakdown h3 {
+    color: #174f73;
+    margin-bottom: 12px;
+}
+
+.breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #edf2f5;
+    font-size: 14px;
+}
+
+.breakdown-row:last-child {
+    border-bottom: none;
+}
+
+.breakdown-row span:last-child {
+    font-weight: bold;
+    text-align: right;
+}
+
+.print-btn {
+    width: 100%;
+    background: #167db5;
+    color: white;
+}
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #8198a7;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media screen and (max-width: 600px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .total-card h2 {
+        font-size: 27px;
+    }
+}
+
+@media print {
+
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .container {
+        box-shadow: none;
+        max-width: 100%;
+    }
+
+    form,
+    footer,
+    .print-btn,
+    #message {
+        display: none !important;
+    }
+
+    .result {
+        display: block !important;
+    }
+}
