@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaBill | Calculate Bill</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="calculator">
+    <div class="app-layout">
+        <aside class="sidebar">
+            <a class="brand" href="index.html">
+                <span class="brand-icon">💧</span>
+                <span><strong>AquaBill</strong><small>Water Billing System</small></span>
+            </a>
+            <nav class="nav-links">
+                <a class="nav-link" href="index.html">▦ <span>Dashboard</span></a>
+                <a class="nav-link active" href="calculator.html">🧮 <span>Calculate Bill</span></a>
+                <a class="nav-link" href="notifications.html">🔔 <span>Notifications</span></a>
+                <a class="nav-link" href="due-dates.html">📅 <span>Due Dates</span></a>
+                <a class="nav-link" href="transactions.html">💳 <span>Payment Transactions</span></a>
+            </nav>
+            <div class="sidebar-bottom">
+                <small>AquaBill Water Billing</small>
+                <small>Sample educational system</small>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">BILLING</p>
+                    <h1>Calculate Water Bill</h1>
+                    <p class="muted">Enter the meter readings to calculate a customer's estimated bill.</p>
+                </div>
+            </header>
+
+            <section class="panel form-panel">
+                <div class="section-heading">
+                    <div>
+                        <h2>Customer and Meter Information</h2>
+                        <p class="muted">Complete the required fields below.</p>
+                    </div>
+                </div>
+
+                <form id="billForm">
+                    <div class="form-group">
+                        <label for="customerName">Customer Name</label>
+                        <input type="text" id="customerName" placeholder="Enter customer name" required>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="billingMonth">Billing Month</label>
+                            <input type="month" id="billingMonth" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dueDate">Payment Due Date</label>
+                            <input type="date" id="dueDate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="previousReading">Previous Reading (m³)</label>
+                            <input type="number" id="previousReading" min="0" step="0.01" placeholder="Previous reading" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="currentReading">Current Reading (m³)</label>
+                            <input type="number" id="currentReading" min="0" step="0.01" placeholder="Current reading" required>
+                        </div>
+                    </div>
+
+                    <p id="message" class="message"></p>
+
+                    <div class="button-row">
+                        <button type="submit" class="primary-btn">Calculate and Save Bill</button>
+                        <button type="reset" id="resetBtn" class="secondary-btn">Reset Form</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="result" class="panel hidden">
+                <div class="section-heading">
+                    <div>
+                        <h2>Bill Summary</h2>
+                        <p class="muted">Your calculated bill has been saved.</p>
+                    </div>
+                    <span id="billStatus" class="status-badge">Unpaid</span>
+                </div>
+
+                <div class="result-highlight">
+                    <p>Estimated Water Bill</p>
+                    <h2 id="totalBill">₱0.00</h2>
+                    <p id="resultCustomer">Customer: -</p>
+                </div>
+
+                <div class="detail-grid">
+                    <div class="detail-item"><span>Water Consumption</span><strong id="consumption">0.00 m³</strong></div>
+                    <div class="detail-item"><span>Billing Month</span><strong id="resultMonth">-</strong></div>
+                    <div class="detail-item"><span>Due Date</span><strong id="resultDueDate">-</strong></div>
+                    <div class="detail-item"><span>Bill ID</span><strong id="resultBillId">-</strong></div>
+                </div>
+
+                <div class="breakdown">
+                    <h3>Bill Breakdown</h3>
+                    <div class="breakdown-row"><span>Minimum Charge</span><strong id="minimumCharge">₱0.00</strong></div>
+                    <div class="breakdown-row"><span>Tier 1 Additional Charge</span><strong id="tier1Charge">₱0.00</strong></div>
+                    <div class="breakdown-row"><span>Tier 2 Additional Charge</span><strong id="tier2Charge">₱0.00</strong></div>
+                    <div class="breakdown-row"><span>Total Amount</span><strong id="breakdownTotal">₱0.00</strong></div>
+                    <div class="breakdown-row"><span>Amount Paid</span><strong id="amountPaid">₱0.00</strong></div>
+                    <div class="breakdown-row"><span>Remaining Balance</span><strong id="remainingBalance">₱0.00</strong></div>
+                </div>
+
+                <div class="payment-section">
+                    <h3>Record a Payment</h3>
+                    <p class="muted small-text">Record a full or partial payment for this bill.</p>
+                    <form id="paymentForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="paymentAmount">Payment Amount (₱)</label>
+                                <input type="number" id="paymentAmount" min="0.01" step="0.01" placeholder="Enter amount" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="paymentMethod">Payment Method</label>
+                                <select id="paymentMethod" required>
+                                    <option value="">Select method</option>
+                                    <option value="Cash">Cash</option>
+                                    <option value="Bank Transfer">Bank Transfer</option>
+                                    <option value="GCash">GCash</option>
+                                    <option value="Maya">Maya</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="paymentDate">Payment Date</label>
+                            <input type="date" id="paymentDate" required>
+                        </div>
+                        <p id="paymentMessage" class="message"></p>
+                        <button type="submit" class="primary-btn">Save Payment Transaction</button>
+                    </form>
+                </div>
+
+                <div class="button-row print-actions">
+                    <button type="button" id="printBtn" class="secondary-btn">Print Bill</button>
+                    <a href="due-dates.html" class="outline-btn">View Due Dates</a>
+                </div>
+            </section>
+
+            <footer class="page-footer">AquaBill Water Billing System · Sample rates for educational purposes</footer>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

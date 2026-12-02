@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaBill | Payment Transactions</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="transactions">
+    <div class="app-layout">
+        <aside class="sidebar">
+            <a class="brand" href="index.html"><span class="brand-icon">💧</span><span><strong>AquaBill</strong><small>Water Billing System</small></span></a>
+            <nav class="nav-links">
+                <a class="nav-link" href="index.html">▦ <span>Dashboard</span></a>
+                <a class="nav-link" href="calculator.html">🧮 <span>Calculate Bill</span></a>
+                <a class="nav-link" href="notifications.html">🔔 <span>Notifications</span></a>
+                <a class="nav-link" href="due-dates.html">📅 <span>Due Dates</span></a>
+                <a class="nav-link active" href="transactions.html">💳 <span>Payment Transactions</span></a>
+            </nav>
+            <div class="sidebar-bottom"><small>AquaBill Water Billing</small><small>Sample educational system</small></div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">PAYMENT RECORDS</p>
+                    <h1>Payment Transactions</h1>
+                    <p class="muted">Review all recorded customer payments.</p>
+                </div>
+                <a class="primary-btn" href="calculator.html">＋ Record Payment</a>
+            </header>
+
+            <section class="stat-grid compact-stats">
+                <article class="stat-card"><span class="stat-icon blue">💳</span><p>Total Transactions</p><h2 id="transactionCount">0</h2></article>
+                <article class="stat-card"><span class="stat-icon green">₱</span><p>Total Collected</p><h2 id="totalCollected">₱0.00</h2></article>
+            </section>
+
+            <section class="panel">
+                <div class="section-heading">
+                    <div><h2>Transaction History</h2><p class="muted">A list of all saved payment records.</p></div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Transaction ID</th><th>Customer</th><th>Bill ID</th><th>Amount</th><th>Method</th><th>Payment Date</th></tr></thead>
+                        <tbody id="transactionsTable"><tr><td colspan="6" class="empty-cell">No payment transactions yet.</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <footer class="page-footer">AquaBill Water Billing System · Sample rates for educational purposes</footer>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

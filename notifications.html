@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaBill | Notifications</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="notifications">
+    <div class="app-layout">
+        <aside class="sidebar">
+            <a class="brand" href="index.html"><span class="brand-icon">💧</span><span><strong>AquaBill</strong><small>Water Billing System</small></span></a>
+            <nav class="nav-links">
+                <a class="nav-link" href="index.html">▦ <span>Dashboard</span></a>
+                <a class="nav-link" href="calculator.html">🧮 <span>Calculate Bill</span></a>
+                <a class="nav-link active" href="notifications.html">🔔 <span>Notifications</span></a>
+                <a class="nav-link" href="due-dates.html">📅 <span>Due Dates</span></a>
+                <a class="nav-link" href="transactions.html">💳 <span>Payment Transactions</span></a>
+            </nav>
+            <div class="sidebar-bottom"><small>AquaBill Water Billing</small><small>Sample educational system</small></div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">UPDATES</p>
+                    <h1>Notifications</h1>
+                    <p class="muted">View bill reminders and payment updates.</p>
+                </div>
+            </header>
+
+            <section class="panel">
+                <div class="section-heading">
+                    <div><h2>Notification Center</h2><p class="muted">Notifications are generated from your saved bill and payment records.</p></div>
+                    <span class="count-label" id="notificationCount">0 notifications</span>
+                </div>
+                <div id="notificationsList" class="notification-list">
+                    <div class="empty-state"><span>🔔</span><h3>No notifications yet</h3><p>New bill and payment updates will appear here.</p></div>
+                </div>
+            </section>
+
+            <footer class="page-footer">AquaBill Water Billing System · Sample rates for educational purposes</footer>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -3,142 +3,119 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AquaBill - Water Bill Estimator</title>
+    <title>AquaBill | Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="dashboard">
+    <div class="app-layout">
+        <aside class="sidebar">
+            <a class="brand" href="index.html">
+                <span class="brand-icon">💧</span>
+                <span><strong>AquaBill</strong><small>Water Billing System</small></span>
+            </a>
 
-    <div class="container">
+            <nav class="nav-links">
+                <a class="nav-link active" href="index.html">▦ <span>Dashboard</span></a>
+                <a class="nav-link" href="calculator.html">🧮 <span>Calculate Bill</span></a>
+                <a class="nav-link" href="notifications.html">🔔 <span>Notifications</span></a>
+                <a class="nav-link" href="due-dates.html">📅 <span>Due Dates</span></a>
+                <a class="nav-link" href="transactions.html">💳 <span>Payment Transactions</span></a>
+            </nav>
 
-        <header class="header">
-            <div class="logo">💧</div>
-            <div>
-                <h1>AquaBill</h1>
-                <p>Water Consumption & Bill Estimator</p>
+            <div class="sidebar-bottom">
+                <small>AquaBill Water Billing</small>
+                <small>Sample educational system</small>
             </div>
-        </header>
+        </aside>
 
-        <section class="welcome">
-            <h2>Water Bill Calculator</h2>
-            <p>Calculate your estimated water bill based on your meter readings.</p>
-        </section>
-
-        <form id="billForm">
-
-            <div class="form-group">
-                <label for="customerName">Customer Name</label>
-                <input
-                    type="text"
-                    id="customerName"
-                    placeholder="Enter your name"
-                >
-            </div>
-
-            <div class="form-group">
-                <label for="billingMonth">Billing Month</label>
-                <input
-                    type="month"
-                    id="billingMonth"
-                >
-            </div>
-
-            <div class="form-grid">
-
-                <div class="form-group">
-                    <label for="previousReading">Previous Reading (m³)</label>
-                    <input
-                        type="number"
-                        id="previousReading"
-                        placeholder="Enter previous reading"
-                        min="0"
-                        step="0.01"
-                    >
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">OVERVIEW</p>
+                    <h1>Dashboard</h1>
+                    <p class="muted">Welcome to your AquaBill dashboard.</p>
                 </div>
+                <a class="primary-btn" href="calculator.html">＋ New Bill</a>
+            </header>
 
-                <div class="form-group">
-                    <label for="currentReading">Current Reading (m³)</label>
-                    <input
-                        type="number"
-                        id="currentReading"
-                        placeholder="Enter current reading"
-                        min="0"
-                        step="0.01"
-                    >
+            <section class="stat-grid">
+                <article class="stat-card">
+                    <span class="stat-icon blue">🧾</span>
+                    <p>Total Bills</p>
+                    <h2 id="dashboardTotalBills">0</h2>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon green">✓</span>
+                    <p>Paid Bills</p>
+                    <h2 id="dashboardPaidBills">0</h2>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon orange">◷</span>
+                    <p>Unpaid / Partial</p>
+                    <h2 id="dashboardUnpaidBills">0</h2>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-icon red">!</span>
+                    <p>Overdue Bills</p>
+                    <h2 id="dashboardOverdueBills">0</h2>
+                </article>
+            </section>
+
+            <section class="panel">
+                <div class="section-heading">
+                    <div>
+                        <h2>Recent Bills</h2>
+                        <p class="muted">Your latest calculated water bills.</p>
+                    </div>
+                    <a href="due-dates.html" class="text-link">View all bills →</a>
                 </div>
-
-            </div>
-
-            <div class="buttons">
-                <button type="submit" class="calculate-btn">
-                    Calculate Bill
-                </button>
-
-                <button type="button" id="resetBtn" class="reset-btn">
-                    Reset
-                </button>
-            </div>
-
-        </form>
-
-        <p id="message"></p>
-
-        <section id="result" class="result hidden">
-
-            <div class="consumption-card">
-                <p>Water Consumption</p>
-                <h2 id="consumption">0.00 m³</h2>
-            </div>
-
-            <div class="total-card">
-                <p>Estimated Water Bill</p>
-                <h2 id="totalBill">₱0.00</h2>
-            </div>
-
-            <div class="breakdown">
-
-                <h3>Bill Breakdown</h3>
-
-                <div class="breakdown-row">
-                    <span>Minimum Charge</span>
-                    <span id="minimumCharge">₱0.00</span>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Billing Month</th>
+                                <th>Total Bill</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboardBillsTable">
+                            <tr><td colspan="5" class="empty-cell">No bills yet. Calculate your first bill.</td></tr>
+                        </tbody>
+                    </table>
                 </div>
+            </section>
 
-                <div class="breakdown-row">
-                    <span>Tier 1 Additional Charge</span>
-                    <span id="tier1Charge">₱0.00</span>
+            <section class="panel">
+                <div class="section-heading">
+                    <div>
+                        <h2>Recent Transactions</h2>
+                        <p class="muted">Latest payment records.</p>
+                    </div>
+                    <a href="transactions.html" class="text-link">View transactions →</a>
                 </div>
-
-                <div class="breakdown-row">
-                    <span>Tier 2 Additional Charge</span>
-                    <span id="tier2Charge">₱0.00</span>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Payment Method</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboardTransactionsTable">
+                            <tr><td colspan="5" class="empty-cell">No payment transactions yet.</td></tr>
+                        </tbody>
+                    </table>
                 </div>
+            </section>
 
-                <div class="breakdown-row">
-                    <span>Customer Name</span>
-                    <span id="resultName">-</span>
-                </div>
-
-                <div class="breakdown-row">
-                    <span>Billing Month</span>
-                    <span id="resultMonth">-</span>
-                </div>
-
-            </div>
-
-            <button type="button" id="printBtn" class="print-btn">
-                Print Bill
-            </button>
-
-        </section>
-
-        <footer>
-            <p>AquaBill Water Bill Estimator</p>
-            <p>Sample billing rates for educational purposes.</p>
-        </footer>
-
+            <footer class="page-footer">AquaBill Water Billing System · Sample rates for educational purposes</footer>
+        </main>
     </div>
-
     <script src="script.js"></script>
-
 </body>
 </html>
